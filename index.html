@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rajni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #ffcc33;
+            --gold-glow: rgba(255, 204, 51, 0.4);
+            --bg-dark: #020617;
+            --flower-red: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+        }
+
+        #stars-container, #flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #stars-container {
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        .flower {
+            position: absolute;
+            top: -50px;
+            fill: var(--flower-red);
+            filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5));
+            animation: fall var(--duration) linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(110vh) translateX(100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .card-wrapper {
+            position: relative;
+            z-index: 10;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .card {
+            width: 90vw;
+            max-width: 440px;
+            padding: 3rem 2rem;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, transparent, var(--gold), transparent, var(--gold), transparent);
+            background-size: 400% 400%;
+            z-index: -1;
+            animation: borderRotate 8s linear infinite;
+            border-radius: 34px;
+            opacity: 0.4;
+        }
+
+        @keyframes borderRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.75rem;
+            background: linear-gradient(to bottom, #fff 20%, #ffd369 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            transform: translateZ(50px);
+        }
+
+        .name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            transform: translateZ(40px);
+        }
+
+        .message-box {
+            position: relative;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            transform: translateZ(30px);
+        }
+
+        .message-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .footer-tag {
+            margin-top: 2.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: #64748b;
+            text-transform: uppercase;
+            transform: translateZ(20px);
+        }
+
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            filter: blur(1px);
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+    <div id="flower-container"></div>
+
+    <div class="card-wrapper" id="card-wrapper">
+        <div class="card" id="main-card">
+            <div class="decoration" style="top: 10%; right: 5%; font-size: 2rem;">✨</div>
+            <div class="decoration" style="bottom: 15%; left: 5%; font-size: 1.5rem;">⭐</div>
+            
+            <h1 class="text-center">Happy Birthday</h1>
+            <div class="name text-center">Rajni Singh</div>
+
+            <div class="message-box">
+                <p class="message-text text-center">
+                    Sometimes distance and silence change conversations, 
+                    but they never change the <span class="highlight">respect and good wishes</span> 
+                    we keep for certain people. 
+                    <br><br>
+                    Wishing you a beautiful year filled with 
+                    <span class="highlight">happiness, success, and peace</span>.
+                    <br><br>
+                    May your day be as special as your heart. 🎂
+                </p>
+            </div>
+
+            <div class="footer-tag text-center">
+                Celebration • 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars-container');
+        const flowerContainer = document.getElementById('flower-container');
+
+        // Create Stars
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        const flowerSVG = `
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M12,2C12,2 10,7 6,7C2,7 2,11 6,11C4,15 8,17 12,13C16,17 20,15 18,11C22,11 22,7 18,7C14,7 12,2 12,2Z" />
+            </svg>
+        `;
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerHTML = flowerSVG;
+            flower.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 15 + 'px';
+            flower.style.width = size;
+            flower.style.height = size;
+            flower.style.setProperty('--duration', (Math.random() * 5 + 5) + 's');
+            flower.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            flowerContainer.appendChild(flower);
+            
+            // Clean up old flowers
+            setTimeout(() => flower.remove(), 10000);
+        }
+
+        // Spawn flowers periodically
+        setInterval(createFlower, 400);
+
+        const wrapper = document.getElementById('card-wrapper');
+        const handleMove = (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            if (!clientX || !clientY) return;
+
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 15;
+            const rotateY = (centerX - x) / 15;
+
+            wrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        };
+
+        const handleReset = () => {
+            wrapper.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        };
+
+        window.addEventListener('mousemove', handleMove);
+        window.addEventListener('touchmove', handleMove);
+        window.addEventListener('mouseleave', handleReset);
+        window.addEventListener('touchend', handleReset);
+
+        window.onload = () => {
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'translateY(30px) scale(0.95)';
+            
+            setTimeout(() => {
+                wrapper.style.transition = 'all 1.5s cubic-bezier(0.23, 1, 0.32, 1)';
+                wrapper.style.opacity = '1';
+                wrapper.style.transform = 'translateY(0) scale(1)';
+                
+                setTimeout(() => {
+                    wrapper.style.transition = 'transform 0.1s ease-out';
+                }, 1500);
+            }, 200);
+        };
+    </script>
+</body>
+</html>
